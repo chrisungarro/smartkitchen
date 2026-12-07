@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Smart Kitchen Brand Colors */
+  --color-primary: #FF6B00;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #FFB45C;
+  --color-secondary-foreground: #1A1A1A;
+  --color-success: #22C55E;
+  --color-success-foreground: #FFFFFF;
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+  --color-warning: #F59E0B;
+  --color-warning-foreground: #FFFFFF;
+
+  /* Semantic Colors */
+  --color-background: #FFFFFF;
+  --color-foreground: #1A1A1A;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1A1A1A;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #1A1A1A;
+  --color-muted: #F1F5F9;
+  --color-muted-foreground: #64748B;
+  --color-accent: #FFF7ED;
+  --color-accent-foreground: #9A3412;
+  --color-border: #E2E8F0;
+  --color-input: #E2E8F0;
+  --color-ring: #FF6B00;
+
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Sidebar */
+  --color-sidebar: #FAFAFA;
+  --color-sidebar-foreground: #1A1A1A;
+  --color-sidebar-border: #E2E8F0;
+  --color-sidebar-accent: #FFF7ED;
+  --color-sidebar-accent-foreground: #9A3412;
+  --color-sidebar-ring: #FF6B00;
+}
+
+.dark {
+  --color-background: #0A0A0A;
+  --color-foreground: #FAFAFA;
+  --color-card: #141414;
+  --color-card-foreground: #FAFAFA;
+  --color-popover: #141414;
+  --color-popover-foreground: #FAFAFA;
+  --color-muted: #1E293B;
+  --color-muted-foreground: #94A3B8;
+  --color-accent: #1C1917;
+  --color-accent-foreground: #FDBA74;
+  --color-border: #1E293B;
+  --color-input: #1E293B;
+  --color-ring: #FF6B00;
+  --color-destructive: #DC2626;
+  --color-sidebar: #0F0F0F;
+  --color-sidebar-foreground: #FAFAFA;
+  --color-sidebar-border: #1E293B;
+  --color-sidebar-accent: #1C1917;
+  --color-sidebar-accent-foreground: #FDBA74;
+  --color-sidebar-ring: #FF6B00;
+}
+
+/* Base styles */
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted-foreground);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-foreground);
+}
+
+/* Page transition animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-out;
+}
